@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>チャットへ移動しています</title>
+<title>チャットへ移動</title>
 <style>
-  body { background:#FFFFFF; color:#212121; font-family:sans-serif; margin:0; padding:40px 20px; text-align:center; }
-  p { font-size:22px; font-weight:bold; }
+  body { margin:0; background:#FFFFFF; color:#212121; font-family:sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; }
+  a.btn { display:block; margin:16px; padding:28px 20px; background:#1565C0; color:#FFFFFF; font-size:20px; font-weight:bold; text-align:center; text-decoration:none; border-radius:12px; width:100%; max-width:420px; box-sizing:border-box; }
+  p { text-align:center; font-size:14px; color:#212121; }
 </style>
 </head>
 <body>
-<p>チャットへ移動しています</p>
+<div style="width:100%;max-width:452px;">
+  <p>下のボタンを押すとチャットへ移動します</p>
+  <a class="btn" id="go" href="#">チャットを開く</a>
+</div>
 <script>
-(function () {
-  var FALLBACK = 'eb5c9629-348f-49d3-bd83-8df3908cd3de';
   var t = new URLSearchParams(location.search).get('t') || '';
   var ok = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t);
-  var dest = ok ? t : FALLBACK;
-  setTimeout(function () { location.href = 'hatch://thread/' + dest; }, 600);
-})();
+  var dest = ok ? t : 'eb5c9629-348f-49d3-bd83-8df3908cd3de';
+  document.getElementById('go').href = 'hatch://thread/' + dest;
 </script>
 </body>
 </html>
