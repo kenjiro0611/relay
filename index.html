@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットへ移動しています</title>
+<style>
+  body { background:#FFFFFF; color:#212121; font-family:sans-serif; margin:0; padding:40px 20px; text-align:center; }
+  p { font-size:22px; font-weight:bold; }
+</style>
+</head>
+<body>
+<p>チャットへ移動しています</p>
+<script>
+(function () {
+  var FALLBACK = 'eb5c9629-348f-49d3-bd83-8df3908cd3de';
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var ok = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t);
+  var dest = ok ? t : FALLBACK;
+  setTimeout(function () { location.href = 'hatch://thread/' + dest; }, 600);
+})();
+</script>
+</body>
+</html>
